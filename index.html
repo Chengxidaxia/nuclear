@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>核反应堆控制模拟 - 核能公司2风格</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 3D 画布（不动） -->
+    <div id="canvas-container"></div>
+
+    <!-- 顶部警报栏 -->
+    <div id="top-bar">
+        <div class="alert-indicator" id="status-light"></div>
+        <span id="status-text">停堆中</span>
+        <div class="separator"></div>
+        <span>运行时间</span>
+        <span id="run-time">00:00</span>
+        <div class="separator"></div>
+        <span>积分</span>
+        <span id="score">0</span>
+        <div class="separator"></div>
+        <span>功率</span>
+        <span id="power-display">0</span><span> MW</span>
+        <span class="hint">[T]透视 [R]重置视角</span>
+    </div>
+
+    <!-- 屏幕震动 + 警报灯 -->
+    <div id="alarm-light"></div>
+    <div id="shake-overlay"></div>
+
+    <!-- 控制台主面板（底部） -->
+    <div id="console-panel">
+        <div class="console-row">
+            <!-- 温度仪表（圆形） -->
+            <div class="gauge-circle">
+                <svg viewBox="0 0 100 100">
+                    <circle class="bg-ring" cx="50" cy="50" r="42"/>
+                    <circle class="progress-ring" id="temp-ring" cx="50" cy="50" r="42"/>
+                </svg>
+                <div class="gauge-label">核心温度</div>
+                <div class="gauge-value" id="temp-value">25°C</div>
+            </div>
+
+            <!-- 压力仪表 -->
+            <div class="gauge-circle">
+                <svg viewBox="0 0 100 100">
+                    <circle class="bg-ring" cx="50" cy="50" r="42"/>
+                    <circle class="progress-ring" id="press-ring" cx="50" cy="50" r="42"/>
+                </svg>
+                <div class="gauge-label">压力</div>
+                <div class="gauge-value" id="pressure-value">0.1 MPa</div>
+            </div>
+
+            <!-- 中子通量仪表 -->
+            <div class="gauge-circle">
+                <svg viewBox="0 0 100 100">
+                    <circle class="bg-ring" cx="50" cy="50" r="42"/>
+                    <circle class="progress-ring" id="flux-ring" cx="50" cy="50" r="42"/>
+                </svg>
+                <div class="gauge-label">中子通量</div>
+                <div class="gauge-value" id="flux-value">0%</div>
+            </div>
+
+            <!-- 功率仪表 -->
+            <div class="gauge-circle">
+                <svg viewBox="0 0 100 100">
+                    <circle class="bg-ring" cx="50" cy="50" r="42"/>
+                    <circle class="progress-ring" id="power-ring" cx="50" cy="50" r="42"/>
+                </svg>
+                <div class="gauge-label">输出功率</div>
+                <div class="gauge-value" id="power-gauge-value">0 MW</div>
+            </div>
+
+            <!-- 控制棒位置旋钮 -->
+            <div class="knob-control">
+                <label>控制棒</label>
+                <input type="range" id="rod-slider" min="0" max="100" value="0" class="knob-slider">
+                <div class="knob-value" id="rod-indicator">0%</div>
+            </div>
+
+            <!-- 冷却泵旋钮 -->
+            <div class="knob-control">
+                <label>冷却泵</label>
+                <input type="range" id="coolant-slider" min="10" max="100" value="30" class="knob-slider">
+                <div class="knob-value" id="coolant-indicator">30%</div>
+            </div>
+
+            <!-- 按钮组 -->
+            <div class="button-group">
+                <button id="scram-btn" class="scram-button">⛔ SCRAM</button>
+                <button id="reset-btn" class="reset-button">⟳ 重启</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 熔毁覆盖层 -->
+    <div id="meltdown-overlay">
+        <div id="meltdown-text">
+            <h1>☢️ 堆芯熔毁!</h1>
+            <p>反应堆温度超过安全极限</p>
+            <button id="meltdown-reset-btn">重新开始</button>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
